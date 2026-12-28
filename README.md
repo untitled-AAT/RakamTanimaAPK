@@ -20,7 +20,7 @@ Dosya adı istemcideki model kimliğidir. En büyük dosya 32 MB.
 ## Ağlar
 Wi-Fi, Ethernet, erişim noktası, USB/Bluetooth ağ paylaşımı ve 127.0.0.1 adreslerine bağlanır.
 Mobil veri ve VPN arayüzlerine bağlanmaz. Android 17'de "yerel ağ" izni istenir.
-Bağlantı şifresiz HTTP'dir: güvenmediğiniz ağda API anahtarı belirleyin (anahtar da şifresiz gider).
+Bağlantı şifresiz HTTP'dir: güvenmediğiniz ağda koda TLS ekleyin, TLS özel anahtarını istemcide doğrulayın ve API anahtarı belirleyin (API anahtarı MITM engellenemiyorsa anlamsızdır).
 
 ## Yük devretme
 "Çiz" sekmesinde rakam bu cihazda, uzak bir sunucuda ya da otomatik (sunucu yoksa cihazda) sınıflandırılır. Uzak
