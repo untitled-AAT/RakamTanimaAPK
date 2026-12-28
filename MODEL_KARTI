@@ -1,0 +1,17 @@
+MODEL KARTI: CNN 16-32-64 (cnn_16_32_64)
+Sürüm: 1.0 (uygulama 2.5). Geliştiren: A. Akif T.
+
+Görev: 28×28 gri görüntüden tek bir rakamı (0–9) tanımak; çok sınıflı sınıflandırma.
+Yapı: 3 evrişim katmanı ve 1 tam bağlı katman, 29.066 parametre, int8 ağırlık, yaklaşık 30 KB.
+Girdi: 784 bayt, 0 zemin, 255 mürekkep, sol üstten satır satır. İsteğe bağlı ön işleme (ortalama ve ölçekleme).
+Eğitim verisi: MNIST (60.000 örnek), güçlü veri artırma. Seçim: yazara göre gruplu çapraz doğrulama.
+Başarı: MNIST testinde %99,41 doğruluk; hiç görülmemiş 499 yazarda (NIST hsf_7, 60.089 görüntü) %99,38.
+Uygun kullanım: tek hamlede, tek başına yazılmış rakam; yeterli ışık; belirsiz okumayı yeniden isteyebilen uygulama.
+Kullanmayın: hatası pahalı ve denetimsiz işler; rakam olmayan girdi, harf, çok haneli sayı; üstü çizili sıfır
+(119 örneğin 32'si doğru okundu); çok güçlü gürültü (makro-F1 0,88).
+Kayma izleme: reddedilen oran temiz veride %1'dir; son 200 görüntüde %4'ü geçerse girdi eğitimdekine benzemiyor olabilir.
+Etik: model kişisel veri toplamaz; eğitim verisinde yalnız tek rakam görüntüleri vardır. Veri ABD'de NIST çalışanları ve
+lise öğrencilerinden derlendiği için her yazı alışkanlığını temsil etmez; başka ülke ve yaş gruplarında hata artabilir.
+Öneri: kritik kararda sonucu insana onaylatın; kullanılacağı yazı örnekleriyle yeniden sınayın.
+Biçim: Mitchell ve ark. (2019), "Model Cards for Model Reporting", FAT* '19.
+Lisans: kod MIT, © 2026 A. Akif T.; model tabloları ve veri MIT kapsamında değil (bkz. MNIST).

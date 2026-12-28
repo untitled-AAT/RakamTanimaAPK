@@ -1,0 +1,78 @@
+Rakam Sunucu
+
+MIT License
+
+Copyright (c) 2026 A. Akif T.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The MIT License above covers the source code of this application. Data and SVM model tables: see MNIST (MNIST.txt in
+the app).
+
+THIRD-PARTY SOFTWARE IN THE APPLICATION
+- Parts of GCC's libgcc are linked into the native library: GPL-3.0 with the GCC Runtime Library Exception 3.1
+  (https://www.gnu.org/licenses/gcc-exception-3.1.html).
+- Vulkan-Headers (build time; constants and type definitions): Copyright The Khronos Group Inc.,
+  Apache-2.0 OR MIT; used under MIT.
+- Android bionic C library headers (build time): Copyright (C) The Android Open Source Project, BSD:
+  redistributions in source and binary form are permitted provided that the copyright notice, the list of
+  conditions and the disclaimer are retained; provided "as is", without warranty. Full texts are in each header of
+  https://android.googlesource.com/platform/bionic/
+- jni.h of OpenJDK (build time, declarations only): GPL-2.0 with the Classpath Exception.
+The application uses no other library; android.jar is used only to compile and is not distributed.
+
+DATA CARRIED INSIDE THE APPLICATION (MNIST_MINI_MIT.tar.gz, saved from the About screen)
+The archive contains unmodified MNIST and QMNIST files and parts of NIST Special Database 19 (hsf_6, hsf_7; split
+out and re-encoded in December 2026, pixels unchanged). Source of the NIST data: National Institute of Standards and
+Technology, https://doi.org/10.18434/T4H01C, terms https://www.nist.gov/open/license; provided "as is".
+NIST Standard Reference Data (SRD); (c) 2016 by the U.S. Secretary of Commerce.
+Full details: MNIST_MINI/LISANSLAR.md inside the archive.
+
+QMNIST licence:
+
+BSD License
+
+For QMNIST software
+
+Copyright (c) Facebook, Inc. and its affiliates. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+
+ * Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+ * Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+ * Neither the name Facebook nor the names of its contributors may be used to
+   endorse or promote products derived from this software without specific
+   prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

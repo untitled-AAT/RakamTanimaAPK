@@ -1,0 +1,21 @@
+#version 450
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 A. Akif T.
+// Her destek vektörü için tamsayı kare uzaklık (RBF) ya da iç çarpım (nokta=1). sv: int8, dört tanesi bir sözcükte.
+layout(local_size_x = 64) in;
+layout(std430, binding = 0) readonly buffer Z { int z[]; };
+layout(std430, binding = 1) writeonly buffer D { int d[]; };
+layout(std430, binding = 2) readonly buffer S { int sv[]; };
+layout(std430, binding = 3) readonly buffer P { int kullanilmayan[]; };
+layout(push_constant) uniform A { int k; int nsv; int nokta; } a;
+void main() {
+    int i = int(gl_GlobalInvocationID.x);
+    if (i >= a.nsv) return;
+    int t = 0;
+    for (int r = 0; r < a.k; r++) {
+        int b = i * a.k + r;
+        int f = z[r] - bitfieldExtract(sv[b >> 2], (b & 3) * 8, 8);
+        t += a.nokta != 0 ? z[r] * bitfieldExtract(sv[b >> 2], (b & 3) * 8, 8) : f * f;
+    }
+    d[i] = t;
+}

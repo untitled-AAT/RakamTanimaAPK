@@ -1,0 +1,47 @@
+#version 450
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 A. Akif T.
+// Tek int8 katman (rakam.c ile bit düzeyinde aynı): evrişim + ReLU + 2x2 havuzlama ya da tam bağlı.
+layout(local_size_x = 64) in;
+layout(std430, binding = 0) readonly buffer X { int x[]; };
+layout(std430, binding = 1) writeonly buffer Y { int y[]; };
+layout(std430, binding = 2) readonly buffer W { int w[]; };
+// p: cik adet yanlılık, ardından tavan, çarpan, k1, k2
+layout(std430, binding = 3) readonly buffer P { int p[]; };
+layout(push_constant) uniform A { int tur; int H; int gir; int cik; int son; int n; } a;
+
+int olcekle(int c, int v) {
+    if (a.son != 0) return v;
+    if (v <= 0) return 0;
+    if (v >= p[a.cik + c]) return 255;
+    uint s = uint(p[3 * a.cik + c]), t = uint(p[4 * a.cik + c]);
+    return int(((((uint(v) + ((1u << s) >> 1)) >> s) * uint(p[2 * a.cik + c]) + ((1u << t) >> 1)) >> t) & 255u);
+}
+
+void main() {
+    int i = int(gl_GlobalInvocationID.x);
+    if (i >= a.n) return;
+    if (a.tur == 0) {
+        int c = i % a.cik, h = a.H / 2, q = i / a.cik, py = q / h, px = q % h, en = 0;
+        for (int dy = 0; dy < 2; dy++)
+            for (int dx = 0; dx < 2; dx++) {
+                int sy = 2 * py + dy, sx = 2 * px + dx, t = p[c], wi = c * 9 * a.gir;
+                for (int u = 0; u < 3; u++)
+                    for (int v = 0; v < 3; v++) {
+                        int yy = sy + u - 1, xx = sx + v - 1;
+                        if (yy >= 0 && yy < a.H && xx >= 0 && xx < a.H)
+                            for (int g = 0; g < a.gir; g++) t += x[(yy * a.H + xx) * a.gir + g] * w[wi + g];
+                        wi += a.gir;
+                    }
+                en = max(en, olcekle(c, t));
+            }
+        y[i] = en;
+    } else {
+        int t = p[i];
+        if (a.tur == 1)
+            for (int j = 0; j < a.gir; j++) t += x[j] * w[i * a.gir + j];
+        else
+            for (int j = 0; j < a.gir; j++) t += x[j] * w[j * a.cik + i];
+        y[i] = olcekle(i, t);
+    }
+}

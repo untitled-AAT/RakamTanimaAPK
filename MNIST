@@ -1,0 +1,26 @@
+MNIST ATTRIBUTION / MNIST ATFI
+
+The models in models/ were trained on the MNIST database of handwritten digits. The digit-recognition C code
+(jni/rakam.c, jni/rakam.h, jni/rakam_on.c, jni/son.c) was written for such models.
+
+THE MNIST DATABASE of handwritten digits
+  Yann LeCun, Courant Institute, NYU
+  Corinna Cortes, Google Labs, New York
+  Christopher J.C. Burges, Microsoft Research, Redmond
+  http://yann.lecun.com/exdb/mnist/
+MNIST is itself derived from NIST Special Database 1 and Special Database 3.
+  Y. LeCun, L. Bottou, Y. Bengio, P. Haffner, "Gradient-based learning applied to document recognition",
+  Proceedings of the IEEE 86(11):2278-2324, 1998.
+
+MNIST is not relicensed here. Its original page states no licence and distributors state different ones; this project
+follows the most restrictive of them, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/).
+
+WHAT IS UNDER WHICH LICENCE (as declared by the author in MNIST_MINI/LISANSLAR.md)
+  - Source code, including the code in every model file: MIT, (c) 2026 A. Akif T. (see LICENSE).
+  - Tables of the SVM models (models/svm_*): computed from, or made of, PCA projections of MNIST training images
+    (with augmentation and, for some, added samples); values quantised. Treated as adaptations of MNIST:
+    CC BY-SA 3.0, NOT MIT.
+  - CNN, MLP, softmax and random forest models: contain learned numbers only, no images; released under MIT by the
+    author. Keep this MNIST attribution with them. Whether such weights are a derivative of the training data is not
+    legally settled.
+No endorsement by the MNIST authors or NIST is implied.
