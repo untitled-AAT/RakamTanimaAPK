@@ -15,7 +15,7 @@ Google Play hizmeti kullanmaz. Sunucu ve çıkarım C, Android kabuğu Java'dır
 ### Kendi modelinizi ekleme
 **Model dosyası ekle** ile `.rkm` ya da eski proje biçimindeki `.h`/`.c` dosyalarını seçin. MNIST_MINI `c_yaz.py`
 çıktısı `.c` dosyaları doğrudan yüklenmez: bilgisayarda `tools/donustur.py` ile çevirip çıktıya `.rkm` uzantısı verin.
-Dosya adı istemcideki model kimliğidir. En büyük dosya 32 MB.
+Dosya adı istemcideki model kimliğidir. En büyük dosya 32 MB. Henüz test edilmedi.
 
 ## Ağlar
 Wi-Fi, Ethernet, erişim noktası, USB/Bluetooth ağ paylaşımı ve 127.0.0.1 adreslerine bağlanır.
