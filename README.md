@@ -3,7 +3,7 @@
 © 2026 A. Akif T. MIT lisansı: `LICENSE`. MNIST atfı: `MNIST`; üçüncü taraflar: `NOTICE`.
 
 Android 4.0.3 (API 15) – 17 (API 37) için, yerel ağda 28×28 el yazısı rakam sınıflandırma sunucusu.
-Google Play hizmeti, üçüncü taraf kitaplık ya da Python kullanmaz. Sunucu ve çıkarım C, Android kabuğu Java'dır.
+Google Play hizmeti kullanmaz. Sunucu ve çıkarım C, Android kabuğu Java'dır.
 
 ## Kurulum
 1. `RakamSunucu.apk` dosyasını kurun ("bilinmeyen kaynak" izni gerekir).
