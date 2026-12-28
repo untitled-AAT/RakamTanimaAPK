@@ -57,7 +57,7 @@ ESP32 (Arduino):
 
 ## Vulkan
 İsteğe bağlıdır, uygulama ayarından açılır. Ağlar ile RBF ve polinom3 SVM'lerde CPU ile aynı tamsayı sonucu hesaplar.
-Doğrusal, polinom2, sigmoid SVM, orman ve softmax yalnız CPU'da çalışır (`/api/v1/models` içindeki `vulkan` alanı).
+Doğrusal, polinom2, sigmoid SVM, orman ve softmax yalnız CPU'da çalışır (`/api/v1/models` içindeki `vulkan` alanı). Henüz test edilmedi.
 
 ## Derleme
 `build.sh` başındaki paketleri kurup `./build.sh`. İmza anahtarı ilk derlemede `imza.keystore` olarak üretilir.
